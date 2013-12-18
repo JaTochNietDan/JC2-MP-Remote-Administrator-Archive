@@ -1,4 +1,5 @@
-﻿using JC2_MP_Remote_Administrator.View;
+﻿using JC2_MP_Remote_Administrator.Resource.String;
+using JC2_MP_Remote_Administrator.View;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -24,7 +25,7 @@ namespace JC2_MP_Remote_Administrator.Controller
 
         private void Help(string[] args)
         {
-
+            
         }
         
         public void Parse(String text)
@@ -40,7 +41,7 @@ namespace JC2_MP_Remote_Administrator.Controller
             string[] parameters = null;
 
             if(text.IndexOf(' ') != -1)
-                parameters = text.Substring(cmd.Length).Split(' ');
+                parameters = text.Substring(cmd.Length + 2).Split(' ');
 
             cmds[cmd].Invoke(parameters);
         }
@@ -48,9 +49,9 @@ namespace JC2_MP_Remote_Administrator.Controller
         private void InvalidCommand(string cmd)
         {
             fMain.rtbChat.Print(
-                "Command \"" + cmd + "\" does not exist!",
+                String.Format(strings.CmdNotFound, cmd),
                 Color.Red,
-                "[ERROR]"
+                "[" + strings.Error.ToUpper() + "]"
             );
         }
 

@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using JC2_MP_Remote_Administrator.Model;
+using JC2_MP_Remote_Administrator.Resource.String;
 
 namespace JC2_MP_Remote_Administrator.View.Control
 {
@@ -26,7 +27,7 @@ namespace JC2_MP_Remote_Administrator.View.Control
 
         public void Print(string message, Color color)
         {
-            Print(message, color, "[PRINT]");
+            Print(message, color, "[" + strings.Print.ToUpper() + "]");
         }
 
         public void Print(string message, Color color, string title)
