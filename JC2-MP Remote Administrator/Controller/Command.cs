@@ -47,10 +47,10 @@ namespace JC2_MP_Remote_Administrator.Controller
 
         private void InvalidCommand(string cmd)
         {
-            fMain.rtbChat.AppendText(
-                "[ERROR]: Command \"" + cmd + "\" does not exist!\n",
+            fMain.rtbChat.Print(
+                "Command \"" + cmd + "\" does not exist!",
                 Color.Red,
-                FontStyle.Bold
+                "[ERROR]"
             );
         }
 

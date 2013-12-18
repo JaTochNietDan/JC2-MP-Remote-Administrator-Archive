@@ -32,7 +32,7 @@ namespace JC2_MP_Remote_Administrator.View.Control
         public void Print(string message, Color color, string title)
         {
             AppendText(title, color, FontStyle.Bold);
-            AppendText(": " + message + "\n", ForeColor, FontStyle.Regular);
+            AppendText(": " + message + "\n", color, FontStyle.Regular);
         }
 
         public void AppendText(string message, Color color)
