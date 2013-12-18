@@ -1,0 +1,73 @@
+﻿using JC2_MP_Remote_Administrator.View;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace JC2_MP_Remote_Administrator.Controller
+{
+    class Command
+    {
+        private Dictionary<string, Action<string[]>> cmds = 
+            new Dictionary<string, Action<string[]>>();
+
+        private frmMain fMain;
+
+        public Command(frmMain f)
+        {
+            fMain = f;
+
+            cmds["help"] = Help;
+        }
+
+        private void Help(string[] args)
+        {
+
+        }
+        
+        public void Parse(String text)
+        {
+            string cmd = GetCommand(text).Substring(1);
+
+            if (!cmds.ContainsKey(cmd))
+            {
+                InvalidCommand(Command.GetCommand(text));
+                return;
+            }
+
+            string[] parameters = null;
+
+            if(text.IndexOf(' ') != -1)
+                parameters = text.Substring(cmd.Length).Split(' ');
+
+            cmds[cmd].Invoke(parameters);
+        }
+
+        private void InvalidCommand(string cmd)
+        {
+            fMain.rtbChat.AppendText(
+                "[ERROR]: Command \"" + cmd + "\" does not exist!\n",
+                Color.Red,
+                FontStyle.Bold
+            );
+        }
+
+        public static bool IsCommand(String text)
+        {
+            return text[0] == '/';
+        }
+
+        public static string GetCommand(string txt)
+        {
+            int index = txt.IndexOf(' ');
+            string command = null;
+
+            if (index == -1) command = txt.Substring(0, txt.Length);
+            else command = txt.Substring(0, index);
+
+            return command;
+        }
+    }
+}

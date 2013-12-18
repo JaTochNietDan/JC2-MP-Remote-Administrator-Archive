@@ -59,6 +59,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\Command.cs" />
     <Compile Include="Controller\Network.cs" />
     <Compile Include="Model\Player.cs" />
     <Compile Include="Program.cs" />

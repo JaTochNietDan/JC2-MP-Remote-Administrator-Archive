@@ -8,19 +8,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using JC2_MP_Remote_Administrator.Controller;
 
 namespace JC2_MP_Remote_Administrator.View
 {
     public partial class frmMain : Form
     {
+        Command cmd;
+
         public frmMain()
         {
             InitializeComponent();
+
+            cmd = new Command(this);
         }
 
         private void txtChat_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.Handled = true;
 
+                if (Command.IsCommand(txtChat.Text))
+                {
+                    cmd.Parse(txtChat.Text);
+                }
+                else
+                {
+                    // Handle admin sending chat here
+                }
+
+                txtChat.Clear();
+            }
         }
     }
 }

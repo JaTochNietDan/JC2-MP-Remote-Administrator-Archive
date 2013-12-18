@@ -198,7 +198,7 @@ namespace JC2_MP_Remote_Administrator.View
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.TableLayoutPanel tblChatPlayers;
         private System.Windows.Forms.TextBox txtChat;
-        private ChatBox rtbChat;
+        public ChatBox rtbChat;
         private System.Windows.Forms.Splitter splitter1;
         private System.Windows.Forms.ListView lstPlayers;
         private System.Windows.Forms.ColumnHeader clmID;
