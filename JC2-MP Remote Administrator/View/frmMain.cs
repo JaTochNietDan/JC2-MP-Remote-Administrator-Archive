@@ -14,29 +14,27 @@ namespace JC2_MP_Remote_Administrator.View
 {
     public partial class frmMain : Form
     {
-        ChatCommand cmd;
+        private ChatCommand cmd;
+        private Admin admin;
 
         public frmMain()
         {
             InitializeComponent();
 
             cmd = new ChatCommand(this);
+            admin = new Admin("JaTochNietDan", 10);
         }
 
-        private void txtChat_KeyDown(object sender, KeyEventArgs e)
+        private void txtChat_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
+            if (txtChat.Text.Length > 0 && e.KeyChar == (char)Keys.Enter)
             {
                 e.Handled = true;
 
                 if (ChatCommand.IsCommand(txtChat.Text))
-                {
                     cmd.Parse(txtChat.Text);
-                }
                 else
-                {
-                    // Handle admin sending chat here
-                }
+                    rtbChat.AdminSay(admin, txtChat.Text);
 
                 txtChat.Clear();
             }

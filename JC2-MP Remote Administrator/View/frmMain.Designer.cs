@@ -110,7 +110,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.txtChat.Name = "txtChat";
             this.txtChat.Size = new System.Drawing.Size(473, 20);
             this.txtChat.TabIndex = 0;
-            this.txtChat.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtChat_KeyDown);
+            this.txtChat.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtChat_KeyPress);
             // 
             // splitPlayersChat
             // 

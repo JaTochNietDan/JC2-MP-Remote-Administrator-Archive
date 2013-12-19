@@ -11,5 +11,10 @@ namespace JC2_MP_Remote_Administrator.Model
         public string Name { get; private set; }
         public int Level { get; private set; }
 
+        public Admin(string name, int level)
+        {
+            Name = name;
+            Level = level;
+        }
     }
 }

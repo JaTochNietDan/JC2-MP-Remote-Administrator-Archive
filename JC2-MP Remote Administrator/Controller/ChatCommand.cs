@@ -84,7 +84,7 @@ namespace JC2_MP_Remote_Administrator.Controller
 
         public static bool IsCommand(String text)
         {
-            return text[0] == '/';
+            return text.Length > 0 && text[0] == '/';
         }
 
         public static string GetCommand(string txt)

@@ -12,17 +12,25 @@ using JC2_MP_Remote_Administrator.Resource.String;
 
 namespace JC2_MP_Remote_Administrator.View.Control
 {
-    public partial class ChatBox : System.Windows.Forms.RichTextBox
+    public partial class ChatBox : RichTextBox
     {
         public ChatBox()
         {
             InitializeComponent();
         }
 
-        public void PlayerSay(Player player, String message)
+        public void PlayerSay(Player player, string message)
         {
+            AppendText("\n");
             AppendText(player.Name, player.Colour, FontStyle.Bold);
-            AppendText(": " + message + "\n", ForeColor, FontStyle.Regular);
+            AppendText(": " + message, ForeColor, FontStyle.Regular);
+        }
+
+        public void AdminSay(Admin admin, string message)
+        {
+            AppendText("\n");
+            AppendText(admin.Name, Color.Red, FontStyle.Bold);
+            AppendText(": " + message, ForeColor, FontStyle.Regular);
         }
 
         public void Print(string message, Color color)
@@ -32,8 +40,9 @@ namespace JC2_MP_Remote_Administrator.View.Control
 
         public void Print(string message, Color color, string title)
         {
+            AppendText("\n");
             AppendText(title, color, FontStyle.Bold);
-            AppendText(": " + message + "\n", color, FontStyle.Regular);
+            AppendText(": " + message, color, FontStyle.Regular);
         }
 
         public void AppendText(string message, Color color)
@@ -56,6 +65,13 @@ namespace JC2_MP_Remote_Administrator.View.Control
                 SelectionFont.Size,
                 fontstyle
             );
+        }
+
+        protected override void OnLinkClicked(LinkClickedEventArgs e)
+        {
+            System.Diagnostics.Process.Start(e.LinkText);
+
+            base.OnLinkClicked(e);
         }
     }
 }
