@@ -14,13 +14,13 @@ namespace JC2_MP_Remote_Administrator.View
 {
     public partial class frmMain : Form
     {
-        Command cmd;
+        ChatCommand cmd;
 
         public frmMain()
         {
             InitializeComponent();
 
-            cmd = new Command(this);
+            cmd = new ChatCommand(this);
         }
 
         private void txtChat_KeyDown(object sender, KeyEventArgs e)
@@ -29,7 +29,7 @@ namespace JC2_MP_Remote_Administrator.View
             {
                 e.Handled = true;
 
-                if (Command.IsCommand(txtChat.Text))
+                if (ChatCommand.IsCommand(txtChat.Text))
                 {
                     cmd.Parse(txtChat.Text);
                 }

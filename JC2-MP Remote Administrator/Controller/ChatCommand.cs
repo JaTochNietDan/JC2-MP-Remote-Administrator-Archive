@@ -9,14 +9,14 @@ using System.Threading.Tasks;
 
 namespace JC2_MP_Remote_Administrator.Controller
 {
-    class Command
+    class ChatCommand
     {
         private Dictionary<string, Action<string[]>> cmds = 
             new Dictionary<string, Action<string[]>>();
 
         private frmMain fMain;
 
-        public Command(frmMain f)
+        public ChatCommand(frmMain f)
         {
             fMain = f;
 
@@ -61,7 +61,7 @@ namespace JC2_MP_Remote_Administrator.Controller
 
             if (!cmds.ContainsKey(cmd))
             {
-                InvalidCommand(Command.GetCommand(text));
+                InvalidCommand(ChatCommand.GetCommand(text));
                 return;
             }
 
