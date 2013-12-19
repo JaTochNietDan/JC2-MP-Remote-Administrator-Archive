@@ -120,8 +120,17 @@
   <data name="CmdNotFound" xml:space="preserve">
     <value>Command "{0}" does not exist!</value>
   </data>
+  <data name="CommandList" xml:space="preserve">
+    <value>Below is a list of comands</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>error</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>help</value>
+  </data>
+  <data name="MoreCmdInfo" xml:space="preserve">
+    <value>You can see additional information about a command by typing it without any parameters!</value>
   </data>
   <data name="Print" xml:space="preserve">
     <value>print</value>

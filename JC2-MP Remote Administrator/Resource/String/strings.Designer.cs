@@ -70,11 +70,38 @@ namespace JC2_MP_Remote_Administrator.Resource.String {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Below is a list of comands.
+        /// </summary>
+        internal static string CommandList {
+            get {
+                return ResourceManager.GetString("CommandList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to error.
         /// </summary>
         internal static string Error {
             get {
                 return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to help.
+        /// </summary>
+        internal static string Help {
+            get {
+                return ResourceManager.GetString("Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can see additional information about a command by typing it without any parameters!.
+        /// </summary>
+        internal static string MoreCmdInfo {
+            get {
+                return ResourceManager.GetString("MoreCmdInfo", resourceCulture);
             }
         }
         
