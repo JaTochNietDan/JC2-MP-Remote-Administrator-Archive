@@ -41,5 +41,10 @@ namespace JC2_MP_Remote_Administrator.View
                 txtChat.Clear();
             }
         }
+
+        private void tabChatPlayers_Enter(object sender, EventArgs e)
+        {
+            txtChat.Focus();
+        }
     }
 }

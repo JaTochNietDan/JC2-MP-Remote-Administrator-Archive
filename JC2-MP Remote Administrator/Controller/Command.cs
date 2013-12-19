@@ -20,7 +20,7 @@ namespace JC2_MP_Remote_Administrator.Controller
         {
             fMain = f;
 
-            cmds["help"] = Help;
+            cmds[strings.Help] = Help;
         }
 
         private void Help(string[] args)

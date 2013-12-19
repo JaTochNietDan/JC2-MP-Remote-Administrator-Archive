@@ -33,7 +33,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.stsMain = new System.Windows.Forms.StatusStrip();
             this.stsPing = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabMain = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabChatPlayers = new System.Windows.Forms.TabPage();
             this.tblChatPlayers = new System.Windows.Forms.TableLayoutPanel();
             this.txtChat = new System.Windows.Forms.TextBox();
             this.splitter1 = new System.Windows.Forms.Splitter();
@@ -44,7 +44,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.rtbChat = new JC2_MP_Remote_Administrator.View.Control.ChatBox();
             this.stsMain.SuspendLayout();
             this.tabMain.SuspendLayout();
-            this.tabPage1.SuspendLayout();
+            this.tabChatPlayers.SuspendLayout();
             this.tblChatPlayers.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,7 +55,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.stsMain.Location = new System.Drawing.Point(0, 319);
             this.stsMain.Name = "stsMain";
             this.stsMain.Size = new System.Drawing.Size(633, 22);
-            this.stsMain.TabIndex = 0;
+            this.stsMain.TabIndex = 4;
             this.stsMain.Text = "statusStrip1";
             // 
             // stsPing
@@ -66,7 +66,7 @@ namespace JC2_MP_Remote_Administrator.View
             // 
             // tabMain
             // 
-            this.tabMain.Controls.Add(this.tabPage1);
+            this.tabMain.Controls.Add(this.tabChatPlayers);
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabMain.Location = new System.Drawing.Point(0, 24);
             this.tabMain.Name = "tabMain";
@@ -74,18 +74,19 @@ namespace JC2_MP_Remote_Administrator.View
             this.tabMain.Size = new System.Drawing.Size(633, 295);
             this.tabMain.TabIndex = 1;
             // 
-            // tabPage1
+            // tabChatPlayers
             // 
-            this.tabPage1.Controls.Add(this.tblChatPlayers);
-            this.tabPage1.Controls.Add(this.splitter1);
-            this.tabPage1.Controls.Add(this.lstPlayers);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(625, 269);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Chat & Players";
-            this.tabPage1.UseVisualStyleBackColor = true;
+            this.tabChatPlayers.Controls.Add(this.tblChatPlayers);
+            this.tabChatPlayers.Controls.Add(this.splitter1);
+            this.tabChatPlayers.Controls.Add(this.lstPlayers);
+            this.tabChatPlayers.Location = new System.Drawing.Point(4, 22);
+            this.tabChatPlayers.Name = "tabChatPlayers";
+            this.tabChatPlayers.Padding = new System.Windows.Forms.Padding(3);
+            this.tabChatPlayers.Size = new System.Drawing.Size(625, 269);
+            this.tabChatPlayers.TabIndex = 0;
+            this.tabChatPlayers.Text = "Chat & Players";
+            this.tabChatPlayers.UseVisualStyleBackColor = true;
+            this.tabChatPlayers.Enter += new System.EventHandler(this.tabChatPlayers_Enter);
             // 
             // tblChatPlayers
             // 
@@ -100,7 +101,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.tblChatPlayers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tblChatPlayers.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 23F));
             this.tblChatPlayers.Size = new System.Drawing.Size(479, 263);
-            this.tblChatPlayers.TabIndex = 0;
+            this.tblChatPlayers.TabIndex = 3;
             // 
             // txtChat
             // 
@@ -108,7 +109,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.txtChat.Location = new System.Drawing.Point(3, 243);
             this.txtChat.Name = "txtChat";
             this.txtChat.Size = new System.Drawing.Size(473, 20);
-            this.txtChat.TabIndex = 1;
+            this.txtChat.TabIndex = 0;
             this.txtChat.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtChat_KeyDown);
             // 
             // splitter1
@@ -133,7 +134,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.lstPlayers.Location = new System.Drawing.Point(485, 3);
             this.lstPlayers.Name = "lstPlayers";
             this.lstPlayers.Size = new System.Drawing.Size(137, 263);
-            this.lstPlayers.TabIndex = 2;
+            this.lstPlayers.TabIndex = 1;
             this.lstPlayers.UseCompatibleStateImageBehavior = false;
             this.lstPlayers.View = System.Windows.Forms.View.Details;
             // 
@@ -165,7 +166,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.rtbChat.ReadOnly = true;
             this.rtbChat.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
             this.rtbChat.Size = new System.Drawing.Size(473, 234);
-            this.rtbChat.TabIndex = 3;
+            this.rtbChat.TabIndex = 2;
             this.rtbChat.Text = "";
             // 
             // frmMain
@@ -182,7 +183,7 @@ namespace JC2_MP_Remote_Administrator.View
             this.stsMain.ResumeLayout(false);
             this.stsMain.PerformLayout();
             this.tabMain.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
+            this.tabChatPlayers.ResumeLayout(false);
             this.tblChatPlayers.ResumeLayout(false);
             this.tblChatPlayers.PerformLayout();
             this.ResumeLayout(false);
@@ -195,7 +196,7 @@ namespace JC2_MP_Remote_Administrator.View
         private System.Windows.Forms.StatusStrip stsMain;
         private System.Windows.Forms.ToolStripStatusLabel stsPing;
         private System.Windows.Forms.TabControl tabMain;
-        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabChatPlayers;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.TableLayoutPanel tblChatPlayers;
         private System.Windows.Forms.TextBox txtChat;
