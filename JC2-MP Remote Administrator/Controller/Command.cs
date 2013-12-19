@@ -25,7 +25,34 @@ namespace JC2_MP_Remote_Administrator.Controller
 
         private void Help(string[] args)
         {
-            
+            fMain.rtbChat.Print(
+                strings.CommandList,
+                Color.Indigo,
+                "[" + strings.Help.ToUpper() + "]"
+            );
+
+            string commands = "";
+            string last = cmds.Keys.Last();
+
+            foreach(string cmd in cmds.Keys)
+            {
+                if (cmd == last)
+                    commands += cmd;
+                else
+                    commands += cmd + ",";
+            }
+
+            fMain.rtbChat.Print(
+                commands,
+                Color.Indigo,
+                "[" + strings.Help.ToUpper() + "]"
+            );
+
+            fMain.rtbChat.Print(
+                strings.MoreCmdInfo,
+                Color.Indigo,
+                "[" + strings.Help.ToUpper() + "]"
+            );
         }
         
         public void Parse(String text)

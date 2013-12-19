@@ -36,12 +36,12 @@ namespace JC2_MP_Remote_Administrator.View
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.tblChatPlayers = new System.Windows.Forms.TableLayoutPanel();
             this.txtChat = new System.Windows.Forms.TextBox();
-            this.rtbChat = new JC2_MP_Remote_Administrator.View.Control.ChatBox();
             this.splitter1 = new System.Windows.Forms.Splitter();
             this.lstPlayers = new System.Windows.Forms.ListView();
             this.clmID = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.clmName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.rtbChat = new JC2_MP_Remote_Administrator.View.Control.ChatBox();
             this.stsMain.SuspendLayout();
             this.tabMain.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -111,18 +111,6 @@ namespace JC2_MP_Remote_Administrator.View
             this.txtChat.TabIndex = 1;
             this.txtChat.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtChat_KeyDown);
             // 
-            // rtbChat
-            // 
-            this.rtbChat.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.rtbChat.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.rtbChat.Location = new System.Drawing.Point(3, 3);
-            this.rtbChat.Name = "rtbChat";
-            this.rtbChat.ReadOnly = true;
-            this.rtbChat.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-            this.rtbChat.Size = new System.Drawing.Size(473, 234);
-            this.rtbChat.TabIndex = 3;
-            this.rtbChat.Text = "";
-            // 
             // splitter1
             // 
             this.splitter1.Dock = System.Windows.Forms.DockStyle.Right;
@@ -166,6 +154,19 @@ namespace JC2_MP_Remote_Administrator.View
             this.menuStrip1.Size = new System.Drawing.Size(633, 24);
             this.menuStrip1.TabIndex = 2;
             this.menuStrip1.Text = "menuStrip1";
+            // 
+            // rtbChat
+            // 
+            this.rtbChat.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.rtbChat.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.rtbChat.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rtbChat.Location = new System.Drawing.Point(3, 3);
+            this.rtbChat.Name = "rtbChat";
+            this.rtbChat.ReadOnly = true;
+            this.rtbChat.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
+            this.rtbChat.Size = new System.Drawing.Size(473, 234);
+            this.rtbChat.TabIndex = 3;
+            this.rtbChat.Text = "";
             // 
             // frmMain
             // 
