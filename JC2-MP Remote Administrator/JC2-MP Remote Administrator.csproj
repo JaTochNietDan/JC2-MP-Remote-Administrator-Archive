@@ -75,6 +75,12 @@
     <Compile Include="View\Control\ChatBox.Designer.cs">
       <DependentUpon>ChatBox.cs</DependentUpon>
     </Compile>
+    <Compile Include="View\Control\PlayerList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="View\Control\PlayerList.Designer.cs">
+      <DependentUpon>PlayerList.cs</DependentUpon>
+    </Compile>
     <Compile Include="View\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
