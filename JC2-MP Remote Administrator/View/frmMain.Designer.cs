@@ -31,17 +31,17 @@ namespace JC2_MP_Remote_Administrator.View
         private void InitializeComponent()
         {
             this.stsMain = new System.Windows.Forms.StatusStrip();
-            this.stsPing = new System.Windows.Forms.ToolStripStatusLabel();
+            this.lblConnectionStatus = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabChatPlayers = new System.Windows.Forms.TabPage();
             this.tblChatPlayers = new System.Windows.Forms.TableLayoutPanel();
             this.txtChat = new System.Windows.Forms.TextBox();
+            this.splitPlayersChat = new System.Windows.Forms.Splitter();
+            this.mnuMain = new System.Windows.Forms.MenuStrip();
             this.rtbChat = new JC2_MP_Remote_Administrator.View.Control.ChatBox();
-            this.splitter1 = new System.Windows.Forms.Splitter();
             this.lstPlayers = new JC2_MP_Remote_Administrator.View.Control.PlayerList();
             this.clmID = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.clmName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.stsMain.SuspendLayout();
             this.tabMain.SuspendLayout();
             this.tabChatPlayers.SuspendLayout();
@@ -51,18 +51,18 @@ namespace JC2_MP_Remote_Administrator.View
             // stsMain
             // 
             this.stsMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.stsPing});
+            this.lblConnectionStatus});
             this.stsMain.Location = new System.Drawing.Point(0, 319);
             this.stsMain.Name = "stsMain";
             this.stsMain.Size = new System.Drawing.Size(633, 22);
             this.stsMain.TabIndex = 4;
             this.stsMain.Text = "statusStrip1";
             // 
-            // stsPing
+            // lblConnectionStatus
             // 
-            this.stsPing.Name = "stsPing";
-            this.stsPing.Size = new System.Drawing.Size(37, 17);
-            this.stsPing.Text = "Ping: ";
+            this.lblConnectionStatus.Name = "lblConnectionStatus";
+            this.lblConnectionStatus.Size = new System.Drawing.Size(37, 17);
+            this.lblConnectionStatus.Text = "Ping: ";
             // 
             // tabMain
             // 
@@ -77,7 +77,7 @@ namespace JC2_MP_Remote_Administrator.View
             // tabChatPlayers
             // 
             this.tabChatPlayers.Controls.Add(this.tblChatPlayers);
-            this.tabChatPlayers.Controls.Add(this.splitter1);
+            this.tabChatPlayers.Controls.Add(this.splitPlayersChat);
             this.tabChatPlayers.Controls.Add(this.lstPlayers);
             this.tabChatPlayers.Location = new System.Drawing.Point(4, 22);
             this.tabChatPlayers.Name = "tabChatPlayers";
@@ -112,6 +112,23 @@ namespace JC2_MP_Remote_Administrator.View
             this.txtChat.TabIndex = 0;
             this.txtChat.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtChat_KeyDown);
             // 
+            // splitPlayersChat
+            // 
+            this.splitPlayersChat.Dock = System.Windows.Forms.DockStyle.Right;
+            this.splitPlayersChat.Location = new System.Drawing.Point(482, 3);
+            this.splitPlayersChat.Name = "splitPlayersChat";
+            this.splitPlayersChat.Size = new System.Drawing.Size(3, 263);
+            this.splitPlayersChat.TabIndex = 1;
+            this.splitPlayersChat.TabStop = false;
+            // 
+            // mnuMain
+            // 
+            this.mnuMain.Location = new System.Drawing.Point(0, 0);
+            this.mnuMain.Name = "mnuMain";
+            this.mnuMain.Size = new System.Drawing.Size(633, 24);
+            this.mnuMain.TabIndex = 2;
+            this.mnuMain.Text = "menuStrip1";
+            // 
             // rtbChat
             // 
             this.rtbChat.BackColor = System.Drawing.SystemColors.ControlLightLight;
@@ -124,15 +141,6 @@ namespace JC2_MP_Remote_Administrator.View
             this.rtbChat.Size = new System.Drawing.Size(473, 234);
             this.rtbChat.TabIndex = 2;
             this.rtbChat.Text = "";
-            // 
-            // splitter1
-            // 
-            this.splitter1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.splitter1.Location = new System.Drawing.Point(482, 3);
-            this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(3, 263);
-            this.splitter1.TabIndex = 1;
-            this.splitter1.TabStop = false;
             // 
             // lstPlayers
             // 
@@ -161,14 +169,6 @@ namespace JC2_MP_Remote_Administrator.View
             this.clmName.Text = "Name";
             this.clmName.Width = 95;
             // 
-            // menuStrip1
-            // 
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(633, 24);
-            this.menuStrip1.TabIndex = 2;
-            this.menuStrip1.Text = "menuStrip1";
-            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -176,8 +176,8 @@ namespace JC2_MP_Remote_Administrator.View
             this.ClientSize = new System.Drawing.Size(633, 341);
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.stsMain);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
+            this.Controls.Add(this.mnuMain);
+            this.MainMenuStrip = this.mnuMain;
             this.Name = "frmMain";
             this.Text = "frmMain";
             this.stsMain.ResumeLayout(false);
@@ -194,14 +194,14 @@ namespace JC2_MP_Remote_Administrator.View
         #endregion
 
         private System.Windows.Forms.StatusStrip stsMain;
-        private System.Windows.Forms.ToolStripStatusLabel stsPing;
+        private System.Windows.Forms.ToolStripStatusLabel lblConnectionStatus;
         private System.Windows.Forms.TabControl tabMain;
         private System.Windows.Forms.TabPage tabChatPlayers;
-        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.MenuStrip mnuMain;
         private System.Windows.Forms.TableLayoutPanel tblChatPlayers;
         private System.Windows.Forms.TextBox txtChat;
         public ChatBox rtbChat;
-        private System.Windows.Forms.Splitter splitter1;
+        private System.Windows.Forms.Splitter splitPlayersChat;
         public PlayerList lstPlayers;
         private System.Windows.Forms.ColumnHeader clmID;
         private System.Windows.Forms.ColumnHeader clmName;
