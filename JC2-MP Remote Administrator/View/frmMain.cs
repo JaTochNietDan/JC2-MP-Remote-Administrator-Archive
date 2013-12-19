@@ -9,20 +9,25 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using JC2_MP_Remote_Administrator.Controller;
+using System.Reflection;
 
 namespace JC2_MP_Remote_Administrator.View
 {
     public partial class frmMain : Form
     {
         private ChatCommand cmd;
+        private Network net;
+
         private Admin admin;
 
-        public frmMain()
+        public frmMain(Admin a, Network n)
         {
             InitializeComponent();
 
             cmd = new ChatCommand(this);
-            admin = new Admin("JaTochNietDan", 10);
+
+            admin = a;
+            net = n;
         }
 
         private void txtChat_KeyPress(object sender, KeyPressEventArgs e)
@@ -34,7 +39,10 @@ namespace JC2_MP_Remote_Administrator.View
                 if (ChatCommand.IsCommand(txtChat.Text))
                     cmd.Parse(txtChat.Text);
                 else
+                {
                     rtbChat.AdminSay(admin, txtChat.Text);
+                    net.Write(txtChat.Text);
+                }
 
                 txtChat.Clear();
             }

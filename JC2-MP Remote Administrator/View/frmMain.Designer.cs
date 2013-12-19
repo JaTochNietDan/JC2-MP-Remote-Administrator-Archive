@@ -36,12 +36,12 @@ namespace JC2_MP_Remote_Administrator.View
             this.tabChatPlayers = new System.Windows.Forms.TabPage();
             this.tblChatPlayers = new System.Windows.Forms.TableLayoutPanel();
             this.txtChat = new System.Windows.Forms.TextBox();
-            this.splitPlayersChat = new System.Windows.Forms.Splitter();
-            this.mnuMain = new System.Windows.Forms.MenuStrip();
             this.rtbChat = new JC2_MP_Remote_Administrator.View.Control.ChatBox();
+            this.splitPlayersChat = new System.Windows.Forms.Splitter();
             this.lstPlayers = new JC2_MP_Remote_Administrator.View.Control.PlayerList();
             this.clmID = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.clmName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.mnuMain = new System.Windows.Forms.MenuStrip();
             this.stsMain.SuspendLayout();
             this.tabMain.SuspendLayout();
             this.tabChatPlayers.SuspendLayout();
@@ -112,23 +112,6 @@ namespace JC2_MP_Remote_Administrator.View
             this.txtChat.TabIndex = 0;
             this.txtChat.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtChat_KeyPress);
             // 
-            // splitPlayersChat
-            // 
-            this.splitPlayersChat.Dock = System.Windows.Forms.DockStyle.Right;
-            this.splitPlayersChat.Location = new System.Drawing.Point(482, 3);
-            this.splitPlayersChat.Name = "splitPlayersChat";
-            this.splitPlayersChat.Size = new System.Drawing.Size(3, 263);
-            this.splitPlayersChat.TabIndex = 1;
-            this.splitPlayersChat.TabStop = false;
-            // 
-            // mnuMain
-            // 
-            this.mnuMain.Location = new System.Drawing.Point(0, 0);
-            this.mnuMain.Name = "mnuMain";
-            this.mnuMain.Size = new System.Drawing.Size(633, 24);
-            this.mnuMain.TabIndex = 2;
-            this.mnuMain.Text = "menuStrip1";
-            // 
             // rtbChat
             // 
             this.rtbChat.BackColor = System.Drawing.SystemColors.ControlLightLight;
@@ -141,6 +124,15 @@ namespace JC2_MP_Remote_Administrator.View
             this.rtbChat.Size = new System.Drawing.Size(473, 234);
             this.rtbChat.TabIndex = 2;
             this.rtbChat.Text = "";
+            // 
+            // splitPlayersChat
+            // 
+            this.splitPlayersChat.Dock = System.Windows.Forms.DockStyle.Right;
+            this.splitPlayersChat.Location = new System.Drawing.Point(482, 3);
+            this.splitPlayersChat.Name = "splitPlayersChat";
+            this.splitPlayersChat.Size = new System.Drawing.Size(3, 263);
+            this.splitPlayersChat.TabIndex = 1;
+            this.splitPlayersChat.TabStop = false;
             // 
             // lstPlayers
             // 
@@ -169,6 +161,14 @@ namespace JC2_MP_Remote_Administrator.View
             this.clmName.Text = "Name";
             this.clmName.Width = 95;
             // 
+            // mnuMain
+            // 
+            this.mnuMain.Location = new System.Drawing.Point(0, 0);
+            this.mnuMain.Name = "mnuMain";
+            this.mnuMain.Size = new System.Drawing.Size(633, 24);
+            this.mnuMain.TabIndex = 2;
+            this.mnuMain.Text = "menuStrip1";
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -193,8 +193,8 @@ namespace JC2_MP_Remote_Administrator.View
 
         #endregion
 
-        private System.Windows.Forms.StatusStrip stsMain;
-        private System.Windows.Forms.ToolStripStatusLabel lblConnectionStatus;
+        public System.Windows.Forms.StatusStrip stsMain;
+        public System.Windows.Forms.ToolStripStatusLabel lblConnectionStatus;
         private System.Windows.Forms.TabControl tabMain;
         private System.Windows.Forms.TabPage tabChatPlayers;
         private System.Windows.Forms.MenuStrip mnuMain;

@@ -16,7 +16,13 @@ namespace JC2_MP_Remote_Administrator
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new View.frmMain());
+
+            View.frmLogin login = new View.frmLogin();
+
+            Application.Run(login);
+
+            if(login.net.client.Connected)
+                Application.Run(new View.frmMain(login.a, login.net));
         }
     }
 }

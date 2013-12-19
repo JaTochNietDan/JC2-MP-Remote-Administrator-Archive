@@ -79,6 +79,24 @@ namespace JC2_MP_Remote_Administrator.Resource.String {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You are logged in as {0} | Ping: {1}.
+        /// </summary>
+        internal static string ConnectionStatus {
+            get {
+                return ResourceManager.GetString("ConnectionStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn&apos;t connect to specified host!.
+        /// </summary>
+        internal static string CouldNotConnect {
+            get {
+                return ResourceManager.GetString("CouldNotConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to error.
         /// </summary>
         internal static string Error {

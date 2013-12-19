@@ -123,6 +123,12 @@
   <data name="CommandList" xml:space="preserve">
     <value>Below is a list of comands</value>
   </data>
+  <data name="ConnectionStatus" xml:space="preserve">
+    <value>You are logged in as {0} | Ping: {1}</value>
+  </data>
+  <data name="CouldNotConnect" xml:space="preserve">
+    <value>Couldn't connect to specified host!</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>error</value>
   </data>
