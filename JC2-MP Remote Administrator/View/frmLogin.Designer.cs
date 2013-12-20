@@ -49,6 +49,7 @@
             this.txtIP.Name = "txtIP";
             this.txtIP.Size = new System.Drawing.Size(216, 20);
             this.txtIP.TabIndex = 0;
+            this.txtIP.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtInputFields_KeyPress);
             // 
             // lblIP
             // 
@@ -74,6 +75,7 @@
             this.txtPort.Name = "txtPort";
             this.txtPort.Size = new System.Drawing.Size(98, 20);
             this.txtPort.TabIndex = 2;
+            this.txtPort.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtInputFields_KeyPress);
             // 
             // btnConnect
             // 
@@ -117,6 +119,7 @@
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(187, 20);
             this.txtPassword.TabIndex = 2;
+            this.txtPassword.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtInputFields_KeyPress);
             // 
             // txtUsername
             // 
@@ -124,6 +127,7 @@
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(187, 20);
             this.txtUsername.TabIndex = 0;
+            this.txtUsername.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtInputFields_KeyPress);
             // 
             // label2
             // 

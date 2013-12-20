@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,14 +23,19 @@ namespace JC2_MP_Remote_Administrator.View
             InitializeComponent();
 
             net = new Controller.Network(this);
+
+            txtIP.Text = Properties.Settings.Default.IP;
+            txtPort.Text = Properties.Settings.Default.Port.ToString();
+            txtUsername.Text = Properties.Settings.Default.Username;
         }
 
         private void btnConnect_Click(object sender, EventArgs e)
         {
+            int port;
+
             try
             {
-                net.Connect(txtIP.Text, Convert.ToInt32(txtPort.Text));
-                btnConnect.Enabled = false;
+                port = Convert.ToInt32(txtPort.Text);
             }
             catch(System.FormatException ex)
             {
@@ -40,8 +45,17 @@ namespace JC2_MP_Remote_Administrator.View
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
-                btnConnect.Enabled = true;
+                return;
             }
+
+            net.Connect(txtIP.Text, Convert.ToInt32(txtPort.Text));
+            btnConnect.Enabled = false;
+
+            Properties.Settings.Default.IP = txtIP.Text;
+            Properties.Settings.Default.Port = port;
+            Properties.Settings.Default.Username = txtUsername.Text;
+
+            Properties.Settings.Default.Save();
         }
 
         public void OnConnectResult()
@@ -67,6 +81,12 @@ namespace JC2_MP_Remote_Administrator.View
 
                 btnConnect.Enabled = true;
             }
+        }
+
+        private void txtInputFields_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == (char)Keys.Enter)
+                btnConnect_Click(sender, e);
         }
     }
 }
