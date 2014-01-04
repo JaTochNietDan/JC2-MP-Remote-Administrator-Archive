@@ -21,7 +21,7 @@ namespace JC2_MP_Remote_Administrator
 
             Application.Run(login);
 
-            if(login.net.client.Connected)
+            if(login.net.Authed)
                 Application.Run(new View.frmMain(login.a, login.net));
         }
     }

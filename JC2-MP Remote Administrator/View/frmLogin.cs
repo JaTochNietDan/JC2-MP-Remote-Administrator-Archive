@@ -48,14 +48,24 @@ namespace JC2_MP_Remote_Administrator.View
                 return;
             }
 
-            net.Connect(txtIP.Text, Convert.ToInt32(txtPort.Text));
-            btnConnect.Enabled = false;
+            net.Connect(txtIP.Text, Convert.ToInt32(txtPort.Text), txtUsername.Text, txtPassword.Text);
+
+            SetConnecting(true);
 
             Properties.Settings.Default.IP = txtIP.Text;
             Properties.Settings.Default.Port = port;
             Properties.Settings.Default.Username = txtUsername.Text;
 
             Properties.Settings.Default.Save();
+        }
+
+        private void SetConnecting(bool b)
+        {
+            btnConnect.Enabled = !b;
+            txtIP.Enabled = !b;
+            txtUsername.Enabled = !b;
+            txtPassword.Enabled = !b;
+            txtPort.Enabled = !b;
         }
 
         public void OnConnectResult()
@@ -66,7 +76,7 @@ namespace JC2_MP_Remote_Administrator.View
                 return;
             }
             
-            if(net.client.Connected)
+            if(net.Authed)
             {
                 net.BeginRead();
             }
@@ -79,7 +89,7 @@ namespace JC2_MP_Remote_Administrator.View
                     MessageBoxIcon.Error
                 );
 
-                btnConnect.Enabled = true;
+                SetConnecting(false);
             }
         }
 

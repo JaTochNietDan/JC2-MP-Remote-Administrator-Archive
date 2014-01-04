@@ -6,30 +6,38 @@ using System.Threading.Tasks;
 using System.Net.Sockets;
 using System.Windows.Forms;
 using JC2_MP_Remote_Administrator.Resource.String;
+using System.Net;
 
 namespace JC2_MP_Remote_Administrator.Controller
 {
     public class Network
     {
-        public TcpClient client = new TcpClient();
+        public UdpClient client = new UdpClient();
 
         private View.frmLogin fLogin;
         private View.frmMain fMain;
+
+        private IPEndPoint IP;
+
+        public bool Authed {get; private set;}
 
         public Network(View.frmLogin f)
         {
             fLogin = f;
         }
 
-        public void Connect(string ip, int port)
+        public void Connect(string ip, int port, string username, string password)
         {
-            if(!client.Connected)
-                client.BeginConnect(ip, port, new AsyncCallback(OnConnectResult), null);
+            IP = new IPEndPoint(IPAddress.Parse(ip), port);
+
+            client = new UdpClient(ip, 9890);
+
+            Write("Hey"); 
         }
 
-        private void OnConnectResult(IAsyncResult r)
+        private void OnSendResult(IAsyncResult r)
         {
-            fLogin.OnConnectResult();
+            BeginRead();
         }
 
         public void Write(string data)
@@ -40,50 +48,19 @@ namespace JC2_MP_Remote_Administrator.Controller
 
         public void Write(byte[] bytes)
         {
-            NetworkStream networkStream = client.GetStream();
-            
-            networkStream.BeginWrite(bytes, 0, bytes.Length, WriteCallback, null);
-        }
-
-        private void WriteCallback(IAsyncResult result)
-        {
-            NetworkStream networkStream = client.GetStream();
-            networkStream.EndWrite(result);
+            client.BeginSend(bytes, bytes.Length, new AsyncCallback(OnSendResult), null);
         }
 
         public void BeginRead()
         {
-            byte[] buffer = new byte[256];
-
-            client.GetStream().BeginRead(buffer, 0, buffer.Length, ReadCallback, buffer);
+            client.BeginReceive(new AsyncCallback(ReadCallback), null);
         }
 
         private void ReadCallback(IAsyncResult result)
         {
-            int read;
-            NetworkStream networkStream;
+            string data = Encoding.UTF8.GetString(client.EndReceive(result, ref IP));
 
-            try
-            {
-                networkStream = client.GetStream();
-                read = networkStream.EndRead(result);
-            }
-            catch
-            {
-                return;
-            }
-
-            if (read == 0)
-            {
-                return;
-            }
-
-            byte[] buffer = result.AsyncState as byte[];
-            string data = Encoding.UTF8.GetString(buffer, 0, read);
-
-            // This is where data should be handled
-
-            networkStream.BeginRead(buffer, 0, buffer.Length, ReadCallback, buffer);
+            fLogin.OnConnectResult();
         }
     }
 }
