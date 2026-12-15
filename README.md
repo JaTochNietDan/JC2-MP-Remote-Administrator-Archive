@@ -19,3 +19,9 @@ The first 16 commits replay the December 2013 history, including a recovered loc
 The reconstructed working copy uses the final source timestamp as its author date. Its committer date records the 2026 recovery.
 
 Archived by Robert O’Leary in 2026. MIT licence for the project code. Third-party libraries retain their own licences.
+
+## Windows preview
+
+![Restored Windows client with fictional players and sample chat generated offline.](docs/preview.png)
+
+Restored Windows client with fictional players and sample chat generated offline.
