@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -17,12 +17,10 @@ namespace JC2_MP_Remote_Administrator
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            View.frmLogin login = new View.frmLogin();
-
-            Application.Run(login);
-
-            if(login.net.Authed)
-                Application.Run(new View.frmMain(login.a, login.net));
+            // Offline archive preview. Never open a socket or request credentials.
+            var preview = new View.frmMain(new Model.Admin("Preview", 0), null);
+            preview.Text = "JC2-MP Remote Administrator (offline)";
+            Application.Run(preview);
         }
     }
 }

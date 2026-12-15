@@ -1,4 +1,4 @@
-﻿using JC2_MP_Remote_Administrator.Model;
+using JC2_MP_Remote_Administrator.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -41,7 +41,7 @@ namespace JC2_MP_Remote_Administrator.View
                 else
                 {
                     rtbChat.AdminSay(admin, txtChat.Text);
-                    net.Write(txtChat.Text);
+                    if (net != null) net.Write(txtChat.Text);
                 }
 
                 txtChat.Clear();
