@@ -11,6 +11,16 @@ $form.Text = "JC2-MP Remote Administrator (offline)"
 $form.Show()
 [System.Windows.Forms.Application]::DoEvents()
 $form.Controls.Find("rtbChat",$true)[0].Text = "Offline preview"
+# Fictional players, shown only for the screenshot.
+$chat = $form.Controls.Find("rtbChat",$true)[0]
+$players = $form.Controls.Find("lstPlayers",$true)[0]
+$pilot = [JC2_MP_Remote_Administrator.Model.Player]::new([Drawing.Color]::RoyalBlue,"Pilot",1)
+$driver = [JC2_MP_Remote_Administrator.Model.Player]::new([Drawing.Color]::SeaGreen,"Driver",2)
+$players.AddPlayer($pilot)
+$players.AddPlayer($driver)
+$chat.PlayerSay($pilot,"Anyone up for a race?")
+$chat.PlayerSay($driver,"Meet at the airport?")
+$chat.AdminSay($admin,"I'll bring the bus.")
 [System.Windows.Forms.Application]::DoEvents()
 $bitmap = New-Object Drawing.Bitmap($form.Width,$form.Height)
 $form.DrawToBitmap($bitmap,[Drawing.Rectangle]::new(0,0,$form.Width,$form.Height))
