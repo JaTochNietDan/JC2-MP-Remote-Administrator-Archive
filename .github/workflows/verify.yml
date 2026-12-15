@@ -1,4 +1,4 @@
-name: Windows archive check
+name: JC2 offline Windows build
 on: [workflow_dispatch]
 permissions:
   contents: read
